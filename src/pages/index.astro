@@ -1,0 +1,112 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import ProjectCard from "../components/ProjectCard.astro";
+import hifiBeauty from "../assets/t-parker/hifi-beauty.jpg";
+import torontoMap from "../assets/t-parker/toronto-map-blur.jpg";
+---
+
+<BaseLayout>
+  <!-- Hero -->
+  <section class="relative overflow-hidden border-b border-line">
+    <div
+      class="pointer-events-none absolute inset-0 opacity-[0.16]"
+      style={`background-image: url(${torontoMap.src}); background-size: cover; background-position: center;`}
+      aria-hidden="true"
+    >
+    </div>
+    <div class="pointer-events-none absolute inset-0 bg-gradient-to-b from-paper/40 via-paper/70 to-paper" aria-hidden="true"></div>
+    <div class="relative mx-auto max-w-6xl px-5 pb-24 pt-24 sm:px-8 sm:pb-36 sm:pt-36">
+      <p class="eyebrow hero-rise hero-rise-1">Product Designer · Toronto</p>
+      <h1 class="display hero-rise hero-rise-2 mt-6 max-w-4xl text-5xl sm:text-7xl lg:text-8xl">
+        Hi, I’m Qinzi —<br />
+        I design <em class="text-accent" style="font-variation-settings: 'opsz' 144, 'ital' 1;">thoughtful</em> digital products.
+      </h1>
+      <p class="hero-rise hero-rise-3 mt-8 max-w-xl text-lg leading-relaxed text-soft">
+        Through user research, clear systems thinking, and polished interface design, I create research-led,
+        visually refined, and interaction-focused experiences.
+      </p>
+      <div class="hero-rise hero-rise-4 mt-10 flex flex-wrap gap-4">
+        <a
+          href="#work"
+          class="rounded-full bg-ink px-6 py-3 text-sm font-semibold text-paper transition-transform duration-300 hover:-translate-y-0.5"
+        >
+          View my work
+        </a>
+        <a
+          href="/about"
+          class="rounded-full border border-ink/20 px-6 py-3 text-sm font-semibold transition-all duration-300 hover:-translate-y-0.5 hover:border-ink"
+        >
+          About me
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Work -->
+  <section id="work" class="scroll-mt-24">
+    <div class="mx-auto max-w-6xl px-5 py-20 sm:px-8 sm:py-28">
+      <div class="reveal flex flex-wrap items-end justify-between gap-4">
+        <div>
+          <p class="eyebrow">Selected work</p>
+          <h2 class="display mt-4 text-4xl sm:text-5xl">Case studies</h2>
+        </div>
+        <p class="max-w-sm text-sm leading-relaxed text-soft">
+          End-to-end product design work — from research questions to shipped interface decisions.
+        </p>
+      </div>
+
+      <div class="reveal-group mt-12 grid gap-8 lg:grid-cols-2">
+        <ProjectCard
+          title="T-Parker"
+          description="Smart parking for downtown Toronto — real-time availability, safety signals, and reservations. Led user research and shaped the product through three rounds of prototyping and testing."
+          tags={["UX Research", "Product Design", "Mobile App"]}
+          href="/work/t-parker"
+          cover={hifiBeauty}
+          coverAlt="T-Parker app home screen showing a map of available parking lots in Toronto"
+        />
+        <ProjectCard
+          title="UofT Folio"
+          description="Designing a digital platform experience for the University of Toronto — research, client collaboration, information architecture, and interface design within real institutional constraints."
+          tags={["UX/UI Design", "Client Collaboration", "Platform Design"]}
+          href="/work/uoft-folio"
+          comingSoon
+        />
+      </div>
+
+      <div class="reveal mt-8 rounded-2xl border border-dashed border-ink/15 bg-card/50 p-8 text-center sm:p-10">
+        <p class="display text-xl text-soft italic sm:text-2xl">A third project is in the works.</p>
+        <p class="mx-auto mt-2 max-w-md text-sm text-soft">
+          Next up: a coded, product-style side project. Check back soon — or <a href="#contact" class="link-underline font-semibold text-ink">say hello</a> in the meantime.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- About teaser -->
+  <section class="border-t border-line bg-card/40">
+    <div class="mx-auto max-w-6xl px-5 py-20 sm:px-8 sm:py-28">
+      <div class="reveal grid gap-10 lg:grid-cols-[1fr_1fr] lg:gap-20">
+        <div>
+          <p class="eyebrow">About</p>
+          <h2 class="display mt-4 text-3xl sm:text-5xl">
+            Research-led by habit,<br />product-minded by choice.
+          </h2>
+        </div>
+        <div class="space-y-5 self-end text-[1.05rem] leading-relaxed text-soft">
+          <p>
+            I’m a Product Designer based in Toronto. My work starts with real questions — interviews, diary
+            studies, questionnaires — and ends in refined, accessible interfaces that hold up under real
+            constraints.
+          </p>
+          <p>
+            I care about the space between research and craft: translating what users actually need into
+            product decisions a team can rally behind.
+          </p>
+          <a href="/about" class="link-underline inline-block pb-0.5 text-sm font-semibold text-ink">
+            More about me →
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

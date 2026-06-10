@@ -1,0 +1,349 @@
+---
+import { Image } from "astro:assets";
+import CaseStudyLayout from "../../layouts/CaseStudyLayout.astro";
+import CaseSection from "../../components/CaseSection.astro";
+import CaseFigure from "../../components/CaseFigure.astro";
+
+import hifiBeauty from "../../assets/t-parker/hifi-beauty.jpg";
+import contextParking from "../../assets/t-parker/context-parking.jpeg";
+import culturalModel from "../../assets/t-parker/cultural-model.png";
+import thematicAnalysis from "../../assets/t-parker/thematic-analysis.png";
+import persona from "../../assets/t-parker/persona.png";
+import asIsScenario from "../../assets/t-parker/as-is-scenario.png";
+import toBeScenario from "../../assets/t-parker/to-be-scenario.png";
+import wireframeFlows from "../../assets/t-parker/wireframe-flows.png";
+import midfiMap from "../../assets/t-parker/midfi-map.png";
+import midfiList from "../../assets/t-parker/midfi-list.png";
+import midfiLotDetail from "../../assets/t-parker/midfi-lot-detail.png";
+import midfiRecords from "../../assets/t-parker/midfi-records.png";
+import hifiMap from "../../assets/t-parker/hifi-map.png";
+import hifiList from "../../assets/t-parker/hifi-list.png";
+import hifiRecords from "../../assets/t-parker/hifi-records.png";
+
+const sections = [
+  { id: "overview", label: "Overview" },
+  { id: "challenge", label: "Challenge" },
+  { id: "research", label: "Research" },
+  { id: "synthesis", label: "Synthesis" },
+  { id: "ideation", label: "Ideation" },
+  { id: "prototyping", label: "Prototyping" },
+  { id: "final", label: "Final design" },
+  { id: "reflection", label: "Reflection" },
+];
+
+const problemStats = [
+  { value: "441,550", label: "illegal parking incidents daily in downtown Toronto during peak hours" },
+  { value: "87%", label: "of violators attributed it to being unable to find a space" },
+  { value: "80%", label: "of drivers couldn’t locate a suitable space quickly" },
+  { value: "86%", label: "were dissatisfied with downtown parking capacity" },
+];
+
+const researchFindings = [
+  {
+    title: "Maps apps point to full lots",
+    body: "Nearly 90% of participants had been directed by Google Maps to a parking lot that turned out to be full — availability, not location, was the missing information.",
+  },
+  {
+    title: "Finding a spot is a coin flip",
+    body: "Participants reported only a 47.4% average success rate finding a space in real time, with weekends and special events stretching search times far longer.",
+  },
+  {
+    title: "Payment breaks underground",
+    body: "Poor signal in underground garages complicated payment processing, and credit cards were the dominant payment method — pointing to a need for paying in advance.",
+  },
+  {
+    title: "Safety shapes the choice",
+    body: "Drivers weighed how safe a lot felt against price and distance, but had no reliable way to judge security before arriving.",
+  },
+];
+
+const designDecisions = [
+  {
+    problem: "Capacity percentages created visual distress",
+    decision: "Replaced raw capacity numbers with a simple availability status and “spots left” count, so drivers can decide at a glance without doing math at the wheel.",
+  },
+  {
+    problem: "A full lot left users stranded",
+    decision: "Added recommended alternative lots directly on the lot detail page, turning a dead end into a one-tap recovery.",
+  },
+  {
+    problem: "Users hesitated before paying",
+    decision: "Surfaced detailed lot information — type, security level, price, and distance — before the payment step, so commitment follows confidence.",
+  },
+  {
+    problem: "Crowded text hid what mattered",
+    decision: "Reformatted lot information with deliberate color and type hierarchy so urgency (spots left, safety) reads first, details second.",
+  },
+];
+---
+
+<CaseStudyLayout
+  title="T-Parker"
+  subtitle="Smart parking technology that helps drivers in downtown Toronto find available, safe, and convenient parking — with real-time availability, security signals, and advance reservations."
+  description="T-Parker UX case study: research-led product design for smart parking in downtown Toronto."
+  meta={[
+    { label: "Role", value: "UX research & product design" },
+    { label: "Team", value: "5 emerging UX designers" },
+    { label: "Context", value: "In collaboration with the University of Toronto" },
+    { label: "Tools", value: "Figma, FigJam, Miro, Balsamiq" },
+  ]}
+  sections={sections}
+>
+  <!-- Overview -->
+  <CaseSection id="overview" index="01" title="Overview">
+    <Fragment slot="heading">Parking downtown shouldn’t feel like a gamble.</Fragment>
+    <div class="prose-case">
+      <p>
+        T-Parker is a mobile parking solution designed for downtown Toronto. It shows drivers real-time
+        parking availability near their destination, flags the security conditions of each lot, and lets
+        them reserve and pay for a spot in advance.
+      </p>
+      <p>
+        I worked on a five-person design team alongside Jinhang Luo, Nicole Lee, Kevin Cai, and Youwen Xu.
+        I focused on the user research process — designing the questionnaire and diary study, synthesizing
+        findings — and carried that evidence through ideation, prototyping, and three rounds of usability
+        testing. We presented our progress bi-weekly to industry experts from Google and IBM.
+      </p>
+    </div>
+    <CaseFigure
+      src={hifiBeauty}
+      alt="T-Parker home screen on a phone: a map of downtown Toronto with available parking lots marked, and a list of nearby lots with prices and availability"
+      caption="The final T-Parker home experience: live availability, safety, and price — before you leave the house."
+      class="mx-auto mt-12 max-w-xl"
+    />
+  </CaseSection>
+
+  <!-- Challenge -->
+  <CaseSection id="challenge" index="02" title="Challenge">
+    <Fragment slot="heading">How might we help hesitant drivers improve their parking strategies in downtown Toronto?</Fragment>
+    <div class="prose-case">
+      <p>
+        Given the heavy traffic and security concerns of downtown Toronto, drivers face real difficulty
+        locating suitable parking. Congestion, competition for spots, and inconsistent enforcement all
+        compound the problem — and around 10% of spaces sit underutilized while drivers circle.
+      </p>
+    </div>
+    <div class="reveal-group mt-12 grid grid-cols-2 gap-px overflow-hidden rounded-2xl border border-line bg-line lg:grid-cols-4">
+      {
+        problemStats.map((stat) => (
+          <div class="bg-paper p-6 sm:p-8">
+            <p class="display text-3xl text-accent sm:text-4xl">{stat.value}</p>
+            <p class="mt-3 text-sm leading-relaxed text-soft">{stat.label}</p>
+          </div>
+        ))
+      }
+    </div>
+    <CaseFigure
+      src={contextParking}
+      alt="A crowded surface parking lot in downtown Toronto, completely full of cars"
+      caption="Downtown Toronto’s reality: full lots, circling drivers, and no way to know before arriving."
+      class="mt-8"
+    />
+  </CaseSection>
+
+  <!-- Research -->
+  <CaseSection id="research" index="03" title="Research">
+    <Fragment slot="heading">Two weeks inside real parking decisions.</Fragment>
+    <div class="prose-case">
+      <p>
+        We paired breadth with depth. An online questionnaire and 15-minute semi-structured Zoom interviews
+        with <strong>10 active drivers</strong> across the Greater Toronto Area explored how people actually
+        decide where to park. In parallel, a <strong>two-week diary study</strong> with 5 drivers (ages
+        22–30, 3+ years of driving experience) recorded every parking attempt along with open-ended
+        reflections on how each one felt.
+      </p>
+      <p>
+        I helped design both instruments, then synthesized the data using affinity diagramming and a
+        cultural model to map the pressures acting on drivers.
+      </p>
+    </div>
+    <div class="mt-12 grid gap-8 lg:grid-cols-2">
+      <CaseFigure
+        src={thematicAnalysis}
+        alt="Affinity diagram with clustered sticky notes from interview and diary study data"
+        caption="Thematic analysis: clustering interview and diary-study observations into pain-point themes."
+      />
+      <CaseFigure
+        src={culturalModel}
+        alt="Cultural model diagram mapping the influences and pressures on drivers searching for parking"
+        caption="Cultural model: the web of pressures — traffic, enforcement, competition — around one driver."
+      />
+    </div>
+    <div class="reveal-group mt-12 grid gap-6 sm:grid-cols-2">
+      {
+        researchFindings.map((finding, i) => (
+          <div class="rounded-2xl border border-line bg-card/60 p-6 sm:p-8">
+            <p class="font-mono text-xs text-accent">Finding {String(i + 1).padStart(2, "0")}</p>
+            <h3 class="display mt-3 text-xl">{finding.title}</h3>
+            <p class="mt-3 text-sm leading-relaxed text-soft">{finding.body}</p>
+          </div>
+        ))
+      }
+    </div>
+  </CaseSection>
+
+  <!-- Synthesis -->
+  <CaseSection id="synthesis" index="04" title="Synthesis">
+    <Fragment slot="heading">Meet Jason — and the journey we had to fix.</Fragment>
+    <div class="prose-case">
+      <p>
+        We distilled the interviews and diary entries into Jason, a persona representing our core user: a
+        young downtown driver who plans ahead but still loses time and confidence the moment he arrives.
+        Mapping Jason’s as-is journey exposed exactly where the experience breaks down — discovering a lot
+        is full, judging whether an unfamiliar lot is safe, and fumbling payment underground.
+      </p>
+    </div>
+    <CaseFigure
+      src={persona}
+      alt="Persona sheet for Jason, a young Toronto driver, with goals, frustrations, and behaviors"
+      caption="Jason: synthesized from diary-study observations and interview insights."
+      class="mt-12"
+    />
+    <CaseFigure
+      src={asIsScenario}
+      alt="As-is scenario journey map showing Jason's current frustrating parking search process"
+      caption="The as-is scenario: every red moment is an opportunity."
+      class="mt-8"
+    />
+  </CaseSection>
+
+  <!-- Ideation -->
+  <CaseSection id="ideation" index="05" title="Ideation">
+    <Fragment slot="heading">Three concepts, one combined answer.</Fragment>
+    <div class="prose-case">
+      <p>
+        From three design goals — avoid congestion, avoid competition for spots, and avoid unsafe
+        situations — we evaluated three candidate functions: a real-time availability display (fast
+        planning, but risked visual clutter), bank-card integration for advance payment (solves the
+        underground-signal problem, but raised privacy hesitations), and security-level alerts built on
+        crime-map data.
+      </p>
+      <p>
+        Rather than picking one, we combined the strongest aspects of each into T-Parker’s three core
+        features: <strong>real-time availability near a destination</strong>, <strong>security condition
+        markers</strong>, and <strong>advance reservation and payment</strong>. The to-be scenario mapped how
+        Jason’s journey changes when all three work together.
+      </p>
+    </div>
+    <CaseFigure
+      src={toBeScenario}
+      alt="To-be scenario journey map showing Jason's improved parking experience using T-Parker"
+      caption="The to-be scenario: Jason reserves a safe, available spot before he leaves."
+      class="mt-12"
+    />
+  </CaseSection>
+
+  <!-- Prototyping -->
+  <CaseSection id="prototyping" index="06" title="Prototyping & testing">
+    <Fragment slot="heading">Three rounds of building, testing, and being wrong.</Fragment>
+    <div class="prose-case">
+      <p>
+        We prototyped two key flows in Balsamiq: reserving a space near a destination (check availability,
+        compare lots by price, proximity, and security, reserve, pay online) and redeeming a reservation
+        (open the order record, present the QR code, enter the lot).
+      </p>
+    </div>
+    <CaseFigure
+      src={wireframeFlows}
+      alt="Annotated low-fidelity wireframe storyboard showing the reservation flow and the order-record flow"
+      caption="Low-fidelity storyboard: the reservation flow (top) and the QR-code entry flow (bottom)."
+      class="mt-12"
+    />
+    <div class="prose-case mt-12">
+      <p>
+        <strong>Round one</strong> taught us that our most “informative” idea was our most stressful one:
+        capacity percentages created visual distress, users wanted recommended alternatives when a lot was
+        full, and they refused to pay without lot details. We rebuilt the information hierarchy in a
+        mid-fidelity prototype with a unified component library.
+      </p>
+    </div>
+    <div class="reveal-group mt-10 grid grid-cols-2 gap-6 lg:grid-cols-4">
+      <CaseFigure src={midfiMap} alt="Mid-fidelity greyscale map home screen" caption="Mid-fi: map home" framed={false} />
+      <CaseFigure src={midfiList} alt="Mid-fidelity list of nearby parking lots with availability and safety" caption="Mid-fi: compare lots" framed={false} />
+      <CaseFigure src={midfiLotDetail} alt="Mid-fidelity selected lot page with price, details, and alternatives" caption="Mid-fi: lot detail + alternatives" framed={false} />
+      <CaseFigure src={midfiRecords} alt="Mid-fidelity records page with upcoming and past orders" caption="Mid-fi: order records" framed={false} />
+    </div>
+    <div class="prose-case mt-12">
+      <p>
+        <strong>Round two</strong> surfaced subtler problems: crowded text made important details hard to
+        distinguish, and order history lacked enough detail to be trusted. We answered with typographic
+        hierarchy — color and size signaling urgency — and added photos and full addresses to order records.
+      </p>
+    </div>
+    <div class="reveal mt-12 overflow-hidden rounded-2xl border border-line">
+      <table class="w-full text-left text-sm">
+        <thead>
+          <tr class="border-b border-line bg-card/70">
+            <th class="px-5 py-4 font-semibold sm:px-8">What testing exposed</th>
+            <th class="px-5 py-4 font-semibold sm:px-8">What we changed</th>
+          </tr>
+        </thead>
+        <tbody>
+          {
+            designDecisions.map((d) => (
+              <tr class="border-b border-line last:border-0">
+                <td class="px-5 py-4 align-top text-soft sm:px-8">{d.problem}</td>
+                <td class="px-5 py-4 align-top sm:px-8">{d.decision}</td>
+              </tr>
+            ))
+          }
+        </tbody>
+      </table>
+    </div>
+  </CaseSection>
+
+  <!-- Final design -->
+  <CaseSection id="final" index="07" title="Final design">
+    <Fragment slot="heading">Decide before you drive.</Fragment>
+    <div class="prose-case">
+      <p>
+        The high-fidelity product brings the three core features together: search a destination and pick a
+        time, scan live availability and security on the map, compare lots by spots left, price, and
+        distance — then reserve, pay, and enter with a QR code from your order records.
+      </p>
+    </div>
+    <div class="reveal-group mt-12 grid grid-cols-1 gap-8 sm:grid-cols-3">
+      <figure class="mx-auto w-full max-w-[320px] sm:max-w-none">
+        <Image src={hifiMap} alt="Final home screen: map of downtown Toronto with green pins for available lots and a scrollable list of nearby lots" widths={[400, 600]} sizes="(min-width: 640px) 33vw, 100vw" class="w-full rounded-2xl border border-line shadow-[0_20px_50px_-20px_rgba(26,24,20,0.3)]" />
+        <figcaption class="mt-3 text-sm text-soft">Live map: availability and safety at a glance.</figcaption>
+      </figure>
+      <figure class="mx-auto w-full max-w-[320px] sm:max-w-none">
+        <Image src={hifiList} alt="Final lot comparison list with photos, spots left, lot type, safety, and hourly price" widths={[400, 600]} sizes="(min-width: 640px) 33vw, 100vw" class="w-full rounded-2xl border border-line shadow-[0_20px_50px_-20px_rgba(26,24,20,0.3)]" />
+        <figcaption class="mt-3 text-sm text-soft">Compare lots: urgency first, details second.</figcaption>
+      </figure>
+      <figure class="mx-auto w-full max-w-[320px] sm:max-w-none">
+        <Image src={hifiRecords} alt="Final records screen with an upcoming order and detailed past orders with photos and addresses" widths={[400, 600]} sizes="(min-width: 640px) 33vw, 100vw" class="w-full rounded-2xl border border-line shadow-[0_20px_50px_-20px_rgba(26,24,20,0.3)]" />
+        <figcaption class="mt-3 text-sm text-soft">Order records: QR-code entry and a trustworthy history.</figcaption>
+      </figure>
+    </div>
+  </CaseSection>
+
+  <!-- Reflection -->
+  <CaseSection id="reflection" index="08" title="Reflection">
+    <Fragment slot="heading">What this project changed about how I design.</Fragment>
+    <div class="prose-case">
+      <p>
+        <strong>Storytelling is a design skill.</strong> Presenting bi-weekly to industry experts from
+        Google and IBM in eight-minute slots forced us to distill an expanding project into a concise,
+        captivating narrative — and to re-engage a changing audience every single time.
+      </p>
+      <p>
+        <strong>The gap between reality and imagination is where testing lives.</strong> Users repeatedly
+        perceived our designs differently than we intended — the “helpful” capacity percentage that read as
+        stress is the example I keep returning to. And real-world budget and technology constraints mean the
+        research has to happen <em>before</em> the interface, not after.
+      </p>
+    </div>
+  </CaseSection>
+
+  <!-- Next project -->
+  <div class="border-t border-line py-12">
+    <a href="/work/uoft-folio" class="group flex items-center justify-between rounded-2xl border border-line bg-card/60 p-8 transition-all duration-300 hover:border-ink/20 sm:p-10">
+      <div>
+        <p class="eyebrow">Next case study</p>
+        <p class="display mt-2 text-2xl sm:text-3xl">UofT Folio</p>
+      </div>
+      <span class="text-2xl transition-transform duration-300 group-hover:translate-x-2" aria-hidden="true">→</span>
+    </a>
+  </div>
+</CaseStudyLayout>

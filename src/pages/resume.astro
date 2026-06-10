@@ -1,0 +1,34 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { EMAIL, LINKEDIN_URL } from "../consts";
+---
+
+<BaseLayout title="Resume — Qinzi Yu" description="Resume of Qinzi Yu, Toronto-based Product Designer.">
+  <section class="flex min-h-[60vh] items-center">
+    <div class="mx-auto w-full max-w-6xl px-5 py-20 sm:px-8 sm:py-28">
+      <div class="mx-auto max-w-2xl rounded-3xl border border-dashed border-ink/20 bg-card/50 p-10 text-center sm:p-16">
+        <p class="eyebrow hero-rise hero-rise-1">Resume</p>
+        <h1 class="display hero-rise hero-rise-2 mt-5 text-3xl sm:text-5xl">Resume coming soon.</h1>
+        <p class="hero-rise hero-rise-3 mx-auto mt-6 max-w-md leading-relaxed text-soft">
+          In the meantime, please contact me directly for my latest experience and project background.
+        </p>
+        <div class="hero-rise hero-rise-4 mt-10 flex flex-wrap justify-center gap-4">
+          <a
+            href={`mailto:${EMAIL}`}
+            class="rounded-full bg-ink px-6 py-3 text-sm font-semibold text-paper transition-transform duration-300 hover:-translate-y-0.5"
+          >
+            Email Qinzi
+          </a>
+          <a
+            href={LINKEDIN_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="rounded-full border border-ink/20 px-6 py-3 text-sm font-semibold transition-all duration-300 hover:-translate-y-0.5 hover:border-ink"
+          >
+            Connect on LinkedIn
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

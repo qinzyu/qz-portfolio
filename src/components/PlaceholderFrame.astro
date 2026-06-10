@@ -1,0 +1,21 @@
+---
+interface Props {
+  label: string;
+  note?: string;
+  aspect?: string;
+}
+
+const { label, note = "Coming soon", aspect = "aspect-[16/9]" } = Astro.props;
+---
+
+<figure
+  class:list={[
+    "flex w-full flex-col items-center justify-center gap-3 rounded-2xl border border-dashed border-ink/20 bg-card/60 px-6 text-center",
+    aspect,
+  ]}
+>
+  <span class="rounded-full border border-line bg-paper px-3 py-1 text-xs font-semibold uppercase tracking-[0.14em] text-soft">
+    {note}
+  </span>
+  <figcaption class="display max-w-sm text-xl text-ink/70 italic sm:text-2xl">{label}</figcaption>
+</figure>

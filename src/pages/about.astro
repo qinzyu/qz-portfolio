@@ -1,0 +1,82 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { EMAIL, LINKEDIN_URL } from "../consts";
+
+const principles = [
+  {
+    title: "Research earns its keep",
+    body: "Questionnaires, interviews, diary studies — research isn’t a phase to get through, it’s how product decisions earn the right to exist.",
+  },
+  {
+    title: "Systems before screens",
+    body: "Clear information architecture and consistent components make every screen after the first one cheaper, faster, and more coherent.",
+  },
+  {
+    title: "Polish is respect",
+    body: "Typography, spacing, and motion are how a product tells users it takes them seriously. The details are the design.",
+  },
+];
+---
+
+<BaseLayout title="About — Qinzi Yu" description="About Qinzi Yu, a Toronto-based Product Designer focused on research-led UX, refined UI systems, and meaningful digital interactions.">
+  <section class="border-b border-line">
+    <div class="mx-auto max-w-6xl px-5 pb-16 pt-16 sm:px-8 sm:pb-24 sm:pt-24">
+      <p class="eyebrow hero-rise hero-rise-1">About</p>
+      <h1 class="display hero-rise hero-rise-2 mt-5 max-w-3xl text-4xl sm:text-6xl">
+        Product Designer focused on research-led UX, refined UI systems, and meaningful interactions.
+      </h1>
+    </div>
+  </section>
+
+  <section>
+    <div class="mx-auto max-w-6xl px-5 py-16 sm:px-8 sm:py-24">
+      <div class="grid gap-12 lg:grid-cols-[1fr_1fr] lg:gap-20">
+        <div class="prose-case reveal">
+          <p>
+            I’m Qinzi Yu, a Product Designer based in Toronto. I came to design through curiosity about why
+            digital products succeed or frustrate — and stayed for the craft of answering that question with
+            evidence.
+          </p>
+          <p>
+            My process is end-to-end: framing research questions, running interviews and diary studies,
+            synthesizing findings into direction, and carrying that direction through wireframes, design
+            systems, and tested interfaces. I’ve designed alongside real clients and presented work to
+            industry experts from Google and IBM — experiences that taught me design is as much about
+            communication and trade-offs as it is about screens.
+          </p>
+          <p>
+            Right now I’m building out this portfolio with new product work. If something here resonates,
+            I’d love to hear from you.
+          </p>
+          <div class="mt-8 flex flex-wrap gap-4">
+            <a
+              href={`mailto:${EMAIL}`}
+              class="rounded-full bg-ink px-6 py-3 text-sm font-semibold text-paper transition-transform duration-300 hover:-translate-y-0.5"
+            >
+              Email me
+            </a>
+            <a
+              href={LINKEDIN_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="rounded-full border border-ink/20 px-6 py-3 text-sm font-semibold transition-all duration-300 hover:-translate-y-0.5 hover:border-ink"
+            >
+              LinkedIn
+            </a>
+          </div>
+        </div>
+        <div class="reveal-group space-y-6">
+          {
+            principles.map((p, i) => (
+              <div class="rounded-2xl border border-line bg-card/60 p-7">
+                <p class="font-mono text-xs text-accent">{String(i + 1).padStart(2, "0")}</p>
+                <h2 class="display mt-3 text-xl">{p.title}</h2>
+                <p class="mt-3 text-sm leading-relaxed text-soft">{p.body}</p>
+              </div>
+            ))
+          }
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

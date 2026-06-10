@@ -1,0 +1,21 @@
+---
+interface Props {
+  id: string;
+  index: string;
+  title: string;
+}
+
+const { id, index, title } = Astro.props;
+---
+
+<section id={id} class="scroll-mt-28 border-t border-line py-16 sm:py-24" data-case-section>
+  <div class="reveal">
+    <p class="eyebrow"><span class="text-accent">{index}</span> — {title}</p>
+    <h2 class="display mt-4 max-w-2xl text-3xl sm:text-5xl">
+      <slot name="heading" />
+    </h2>
+  </div>
+  <div class="mt-10 sm:mt-14">
+    <slot />
+  </div>
+</section>

@@ -1,0 +1,37 @@
+---
+import { EMAIL, LINKEDIN_URL, SITE_NAME } from "../consts";
+
+const year = new Date().getFullYear();
+---
+
+<footer id="contact" class="border-t border-line bg-ink text-paper">
+  <div class="mx-auto max-w-6xl px-5 py-20 sm:px-8 sm:py-28">
+    <p class="eyebrow !text-paper/50">Contact</p>
+    <h2 class="display mt-5 max-w-3xl text-4xl sm:text-6xl">
+      Let’s build something <em class="text-accent not-italic" style="font-style: italic;">thoughtful</em> together.
+    </h2>
+    <p class="mt-6 max-w-xl text-paper/70">
+      I’m open to product design opportunities, collaborations, and good conversations about design.
+    </p>
+    <div class="mt-10 flex flex-wrap items-center gap-4">
+      <a
+        href={`mailto:${EMAIL}`}
+        class="rounded-full bg-paper px-6 py-3 text-sm font-semibold text-ink transition-transform duration-300 hover:-translate-y-0.5 hover:bg-white"
+      >
+        Email me
+      </a>
+      <a
+        href={LINKEDIN_URL}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="rounded-full border border-paper/30 px-6 py-3 text-sm font-semibold text-paper transition-all duration-300 hover:-translate-y-0.5 hover:border-paper"
+      >
+        Connect on LinkedIn
+      </a>
+    </div>
+    <div class="mt-16 flex flex-col gap-2 border-t border-paper/15 pt-8 text-sm text-paper/50 sm:flex-row sm:items-center sm:justify-between">
+      <p>© {year} {SITE_NAME}. Designed and built by me.</p>
+      <p>Toronto, Canada</p>
+    </div>
+  </div>
+</footer>

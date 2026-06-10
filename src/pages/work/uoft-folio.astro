@@ -1,0 +1,240 @@
+---
+import CaseStudyLayout from "../../layouts/CaseStudyLayout.astro";
+import CaseSection from "../../components/CaseSection.astro";
+import PlaceholderFrame from "../../components/PlaceholderFrame.astro";
+
+const sections = [
+  { id: "overview", label: "Overview" },
+  { id: "role", label: "My role" },
+  { id: "challenge", label: "Challenge" },
+  { id: "discovery", label: "Discovery" },
+  { id: "synthesis", label: "Synthesis" },
+  { id: "ia", label: "Information architecture" },
+  { id: "design", label: "UX/UI design" },
+  { id: "decisions", label: "Key decisions" },
+  { id: "final", label: "Final experience" },
+  { id: "reflection", label: "Reflection" },
+];
+
+const roleItems = [
+  { title: "Product design", body: "Contributing to design direction across the full project lifecycle." },
+  { title: "Questionnaire development", body: "Designing the research instruments used to understand user needs." },
+  { title: "Client meetings", body: "Participating in working sessions with University of Toronto stakeholders." },
+  { title: "UX research", body: "Identifying user needs and translating findings into design implications." },
+  { title: "UI design", body: "Designing interface solutions within the platform’s constraints." },
+  { title: "Design decision-making", body: "Contributing to the key product decisions that shaped the experience." },
+];
+
+const decisionTemplate = [
+  "What problem was identified",
+  "What design option was chosen",
+  "Why that choice supported user needs",
+  "How it improved the experience",
+];
+---
+
+<CaseStudyLayout
+  title="UofT Folio"
+  subtitle="An end-to-end UX/UI project focused on improving how users interact with a university digital platform through research, client collaboration, information architecture, and interface design."
+  description="UofT Folio case study: designing a digital platform experience for the University of Toronto."
+  meta={[
+    { label: "Role", value: "Product design, UX research, UI design" },
+    { label: "Client", value: "University of Toronto" },
+    { label: "Type", value: "Digital platform experience" },
+    { label: "Status", value: "Case study in progress — artifacts being added" },
+  ]}
+  sections={sections}
+>
+  <!-- Overview -->
+  <CaseSection id="overview" index="01" title="Overview">
+    <Fragment slot="heading">Designing a digital platform experience for the University of Toronto.</Fragment>
+    <div class="prose-case">
+      <p>
+        Folio is a digital platform serving the University of Toronto community. Working directly with
+        institutional stakeholders, our team designed how users discover, navigate, and interact with the
+        platform — from early research questions through final interface decisions.
+      </p>
+      <p>
+        This case study focuses on process: how research, client collaboration, and information
+        architecture shaped the product. Detailed project context — exact timeline, team composition, and
+        platform specifics — is being finalized alongside the visual artifacts below.
+      </p>
+    </div>
+  </CaseSection>
+
+  <!-- My role -->
+  <CaseSection id="role" index="02" title="My role">
+    <Fragment slot="heading">Contributing across the full product design process.</Fragment>
+    <div class="prose-case">
+      <p>
+        My responsibilities included developing research questionnaires, participating in client meetings,
+        identifying user needs, supporting UX strategy, designing interface solutions, and contributing to
+        key design decisions throughout the project.
+      </p>
+      <p>
+        This project strengthened my ability to work with stakeholders, translate research into product
+        direction, and design digital experiences within real institutional constraints.
+      </p>
+    </div>
+    <div class="reveal-group mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+      {
+        roleItems.map((item) => (
+          <div class="rounded-2xl border border-line bg-card/60 p-6">
+            <h3 class="display text-lg">{item.title}</h3>
+            <p class="mt-2 text-sm leading-relaxed text-soft">{item.body}</p>
+          </div>
+        ))
+      }
+    </div>
+  </CaseSection>
+
+  <!-- Challenge -->
+  <CaseSection id="challenge" index="03" title="Challenge">
+    <Fragment slot="heading">Real users, real institution, real constraints.</Fragment>
+    <div class="prose-case">
+      <p>
+        University platforms serve broad, varied audiences with very different goals — and they live inside
+        institutional realities: established systems, brand and accessibility requirements, and multiple
+        stakeholders whose needs have to be reconciled. The design problem wasn’t just “make it usable”;
+        it was making a platform clear and useful for its users while honoring what the institution could
+        actually build and maintain.
+      </p>
+    </div>
+  </CaseSection>
+
+  <!-- Discovery -->
+  <CaseSection id="discovery" index="04" title="Discovery">
+    <Fragment slot="heading">Asking the right questions first.</Fragment>
+    <div class="prose-case">
+      <p>
+        Discovery combined stakeholder conversations with structured user research. Through client meetings
+        we mapped institutional goals and constraints; through questionnaires — which I helped design — we
+        captured how users actually approached the platform, what they needed from it, and where the current
+        experience fell short.
+      </p>
+    </div>
+    <div class="mt-12 grid gap-8 lg:grid-cols-2">
+      <PlaceholderFrame label="Research questionnaire & instrument preview" note="Coming soon" aspect="aspect-[4/3]" />
+      <PlaceholderFrame label="Client & stakeholder process summary" note="To be added" aspect="aspect-[4/3]" />
+    </div>
+  </CaseSection>
+
+  <!-- Synthesis -->
+  <CaseSection id="synthesis" index="05" title="Synthesis">
+    <Fragment slot="heading">From responses to direction.</Fragment>
+    <div class="prose-case">
+      <p>
+        We synthesized questionnaire responses and stakeholder input into key findings: where users
+        struggled, which needs were unmet, and which opportunity areas mattered most. Those findings became
+        explicit design implications that guided the information architecture and interface work that
+        followed.
+      </p>
+    </div>
+    <div class="mt-12">
+      <PlaceholderFrame label="Research synthesis & key findings artifact" note="Coming soon" />
+    </div>
+  </CaseSection>
+
+  <!-- Information architecture -->
+  <CaseSection id="ia" index="06" title="Information architecture">
+    <Fragment slot="heading">Structure that matches how users think.</Fragment>
+    <div class="prose-case">
+      <p>
+        With findings in hand, we restructured how the platform organizes content: clarifying the site
+        structure, simplifying navigation decisions, and smoothing the user flows that research showed were
+        causing friction.
+      </p>
+    </div>
+    <div class="mt-12">
+      <PlaceholderFrame label="Information architecture diagram" note="Coming soon" />
+    </div>
+  </CaseSection>
+
+  <!-- UX/UI design -->
+  <CaseSection id="design" index="07" title="UX/UI design">
+    <Fragment slot="heading">From wireframes to a coherent interface system.</Fragment>
+    <div class="prose-case">
+      <p>
+        Design moved from wireframes to refined layouts: page structures grounded in the new architecture,
+        interaction decisions tested against user expectations, and a visual system consistent with the
+        institution’s standards — including accessibility considerations baked in from the start rather than
+        bolted on at the end.
+      </p>
+    </div>
+    <div class="mt-12 grid gap-8 sm:grid-cols-2">
+      <PlaceholderFrame label="Wireframes & page layouts" note="Coming soon" aspect="aspect-[4/3]" />
+      <PlaceholderFrame label="Visual design system preview" note="Coming soon" aspect="aspect-[4/3]" />
+    </div>
+  </CaseSection>
+
+  <!-- Key decisions -->
+  <CaseSection id="decisions" index="08" title="Key decisions">
+    <Fragment slot="heading">Decisions, and the reasons behind them.</Fragment>
+    <div class="prose-case">
+      <p>
+        Each key design decision in this project is being documented in a consistent format — the problem we
+        identified, the option we chose, why it supported user needs, and how it improved the experience.
+      </p>
+    </div>
+    <div class="reveal mt-12 rounded-2xl border border-dashed border-ink/20 bg-card/60 p-8 sm:p-10">
+      <p class="eyebrow">Decision framework</p>
+      <ol class="mt-6 grid gap-4 sm:grid-cols-2">
+        {
+          decisionTemplate.map((step, i) => (
+            <li class="flex items-baseline gap-3">
+              <span class="font-mono text-xs text-accent">{String(i + 1).padStart(2, "0")}</span>
+              <span class="text-sm font-medium">{step}</span>
+            </li>
+          ))
+        }
+      </ol>
+      <p class="mt-6 text-sm text-soft">Documented decisions coming soon.</p>
+    </div>
+  </CaseSection>
+
+  <!-- Final experience -->
+  <CaseSection id="final" index="09" title="Final experience">
+    <Fragment slot="heading">The final screens, flows, and UI highlights.</Fragment>
+    <div class="prose-case">
+      <p>
+        Final UI screenshots, the main user flows, and responsive design examples are being prepared for
+        publication and will appear here.
+      </p>
+    </div>
+    <div class="mt-12 grid gap-8">
+      <PlaceholderFrame label="Final UI screenshots" note="Coming soon" />
+      <div class="grid gap-8 sm:grid-cols-2">
+        <PlaceholderFrame label="Main user flows" note="Coming soon" aspect="aspect-[4/3]" />
+        <PlaceholderFrame label="Responsive design examples" note="Coming soon" aspect="aspect-[4/3]" />
+      </div>
+    </div>
+  </CaseSection>
+
+  <!-- Reflection -->
+  <CaseSection id="reflection" index="10" title="Reflection">
+    <Fragment slot="heading">What client collaboration taught me.</Fragment>
+    <div class="prose-case">
+      <p>
+        Working directly with a real client changed how I think about product design. Research only matters
+        if it can survive contact with institutional constraints — and the designer’s job is to carry user
+        needs through every meeting, trade-off, and decision until they show up in the interface.
+      </p>
+      <p>
+        In a future version, I’d push for earlier and more frequent usability testing, and document design
+        decisions as they happen rather than reconstructing them afterward — a habit this very case study is
+        teaching me.
+      </p>
+    </div>
+  </CaseSection>
+
+  <!-- Next project -->
+  <div class="border-t border-line py-12">
+    <a href="/work/t-parker" class="group flex items-center justify-between rounded-2xl border border-line bg-card/60 p-8 transition-all duration-300 hover:border-ink/20 sm:p-10">
+      <div>
+        <p class="eyebrow">Next case study</p>
+        <p class="display mt-2 text-2xl sm:text-3xl">T-Parker</p>
+      </div>
+      <span class="text-2xl transition-transform duration-300 group-hover:translate-x-2" aria-hidden="true">→</span>
+    </a>
+  </div>
+</CaseStudyLayout>

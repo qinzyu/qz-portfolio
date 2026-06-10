@@ -1,0 +1,95 @@
+---
+import BaseLayout from "./BaseLayout.astro";
+
+interface MetaItem {
+  label: string;
+  value: string;
+}
+
+interface SectionLink {
+  id: string;
+  label: string;
+}
+
+interface Props {
+  title: string;
+  subtitle: string;
+  description?: string;
+  meta: MetaItem[];
+  sections: SectionLink[];
+}
+
+const { title, subtitle, description, meta, sections } = Astro.props;
+---
+
+<BaseLayout title={`${title} — Qinzi Yu`} description={description ?? subtitle}>
+  <article>
+    <!-- Case study hero -->
+    <header class="border-b border-line">
+      <div class="mx-auto max-w-6xl px-5 pb-14 pt-16 sm:px-8 sm:pb-20 sm:pt-24">
+        <p class="eyebrow hero-rise hero-rise-1">Case study</p>
+        <h1 class="display hero-rise hero-rise-2 mt-5 max-w-4xl text-4xl sm:text-6xl lg:text-7xl">{title}</h1>
+        <p class="hero-rise hero-rise-3 mt-6 max-w-2xl text-lg leading-relaxed text-soft">{subtitle}</p>
+        <dl class="hero-rise hero-rise-4 mt-12 grid grid-cols-2 gap-x-8 gap-y-6 border-t border-line pt-8 sm:grid-cols-4">
+          {
+            meta.map((item) => (
+              <div>
+                <dt class="eyebrow !text-[0.65rem]">{item.label}</dt>
+                <dd class="mt-2 text-sm leading-relaxed">{item.value}</dd>
+              </div>
+            ))
+          }
+        </dl>
+      </div>
+    </header>
+
+    <div class="mx-auto max-w-6xl px-5 sm:px-8 lg:grid lg:grid-cols-[200px_1fr] lg:gap-14">
+      <!-- Sticky progress nav -->
+      <nav aria-label="Case study sections" class="hidden lg:block">
+        <ol class="sticky top-28 space-y-1 py-16 text-sm" id="case-nav">
+          {
+            sections.map((section, i) => (
+              <li>
+                <a
+                  href={`#${section.id}`}
+                  data-section-link={section.id}
+                  class="group flex items-baseline gap-3 rounded-md px-3 py-1.5 text-soft transition-colors duration-200 hover:text-ink"
+                >
+                  <span class="font-mono text-[0.65rem] tabular-nums opacity-60">{String(i + 1).padStart(2, "0")}</span>
+                  <span>{section.label}</span>
+                </a>
+              </li>
+            ))
+          }
+        </ol>
+      </nav>
+
+      <div class="min-w-0">
+        <slot />
+      </div>
+    </div>
+  </article>
+
+  <script>
+    const links = document.querySelectorAll<HTMLAnchorElement>("[data-section-link]");
+    if (links.length > 0) {
+      const byId = new Map<string, HTMLAnchorElement>();
+      links.forEach((link) => byId.set(link.dataset.sectionLink!, link));
+
+      const sectionObserver = new IntersectionObserver(
+        (entries) => {
+          for (const entry of entries) {
+            if (entry.isIntersecting) {
+              links.forEach((link) => link.classList.remove("text-ink", "bg-card", "font-semibold"));
+              const active = byId.get(entry.target.id);
+              active?.classList.add("text-ink", "bg-card", "font-semibold");
+            }
+          }
+        },
+        { rootMargin: "-20% 0px -70% 0px" },
+      );
+
+      document.querySelectorAll("[data-case-section]").forEach((section) => sectionObserver.observe(section));
+    }
+  </script>
+</BaseLayout>
